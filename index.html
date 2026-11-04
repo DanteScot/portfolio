@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Developer Portfolio</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--fg:#e6edf3;--mut:#8b949e;--acc:#7cf5c0;--line:#2a313a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f5f0;--panel:#fff;--fg:#1b1f24;--mut:#5b636d;--acc:#0a7a55;--line:#d9d6cc;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f5f0;--panel:#fff;--fg:#1b1f24;--mut:#5b636d;--acc:#0a7a55;--line:#d9d6cc;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+main{max-width:920px;margin:0 auto;padding:24px 18px 60px}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.crumb{color:var(--acc);flex:1;min-width:160px}
+.crumb a{cursor:pointer}.crumb a:hover{text-decoration:underline}
+.cur{display:inline-block;width:.6em;height:1em;background:var(--acc);vertical-align:-2px;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+input{font:inherit;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;width:100%;max-width:260px}
+input:focus{outline:2px solid var(--acc)}
+.ib{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+h1{font-size:clamp(26px,5vw,40px);margin:0 0 6px;line-height:1.2}
+h2{margin:0 0 6px;font-size:22px}
+.mut{color:var(--mut)}
+.hero{margin-bottom:28px}
+.links a{color:var(--acc);margin-right:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.folder{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;transition:.15s}
+.folder:hover,.card:hover{border-color:var(--acc);transform:translateY(-3px)}
+.folder .ic{font-size:30px}.folder b{display:block;color:var(--acc);margin-top:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;flex-direction:column}
+.card img,.card video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .bd{padding:14px}
+.card h3{margin:0 0 4px;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{background:transparent;border:1px solid var(--line);color:var(--acc);border-radius:99px;padding:1px 10px;font-size:12px}
+.tag:hover{border-color:var(--acc)}
+.car{position:relative;min-height:120px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--panel);margin:14px 0}
+.car img,.car video{width:100%;max-height:480px;object-fit:contain;display:block}
+.car video{cursor:pointer}
+.car .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.55);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px}
+.car .p{left:8px}.car .n{right:8px}
+.dots{display:flex;gap:6px;justify-content:center;padding:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer}
+.dots i.on{background:var(--acc)}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+td:first-child{width:35%;color:var(--acc);background:var(--panel)}
+.tw{overflow-x:auto}
+.empty{color:var(--mut);padding:30px 0}
+.back{margin-bottom:12px}
+.sk{margin:14px 0}
+.cv{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.cv:hover{border-color:var(--acc)}
+.cv b{display:block}
+.dl{color:var(--acc);text-decoration:none;border-color:var(--acc);white-space:nowrap}
+.dl:hover{background:var(--acc);color:var(--bg)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* Content is read ONLY from data.json (same folder as this page) */
+let DATA=null;
+
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const arr=a=>Array.isArray(a)?a:[];
+const isVid=s=>/\.(mp4|webm|ogv|mov|m4v)(\?|#|$)/i.test(s);
+let st={view:"home",f:0,p:0,q:"",img:0};
+
+function all(){const r=[];DATA.folders.forEach((f,fi)=>arr(f.projects).forEach((p,pi)=>r.push({f,fi,p,pi})));return r}
+function go(o){Object.assign(st,{img:0},o);render();window.scrollTo(0,0)}
+function tagsHtml(t){return arr(t).length?'<div class="tags">'+t.map(x=>'<button class="tag" data-tag="'+esc(x)+'">#'+esc(x)+'</button>').join("")+'</div>':""}
+
+function pageTop(path){
+  return '<div class="top"><div class="crumb">'+path+'<span class="cur"></span></div>'+
+  '<input id="q" placeholder="search title or #tag…" value="'+esc(st.q)+'" aria-label="Search">'+
+  '<button class="ib" id="th" title="Theme">◐</button></div>';
+}
+function card(x){
+  const img=arr(x.p.images)[0];
+  return '<div class="card" data-f="'+x.fi+'" data-p="'+x.pi+'">'+(img?(isVid(img)?'<video src="'+esc(img)+'#t=0.1" muted playsinline preload="metadata" onerror="this.style.display=\'none\'"></video>':'<img src="'+esc(img)+'" alt="" onerror="this.style.display=\'none\'">'):"")+
+  '<div class="bd">'+(x.p.title?'<h3>'+esc(x.p.title)+'</h3>':"")+
+  (x.p.description?'<div class="mut">'+esc(x.p.description.length>110?x.p.description.slice(0,110)+"…":x.p.description)+'</div>':"")+
+  tagsHtml(x.p.tags)+'</div></div>';
+}
+function home(){
+  const o=DATA.owner||{};
+  return pageTop('<a data-home>~/portfolio</a>')+
+  '<div class="hero">'+(o.name?'<h1>'+esc(o.name)+'</h1>':"")+(o.role?'<div style="color:var(--acc)">'+esc(o.role)+'</div>':"")+
+  (o.bio?'<p class="mut">'+esc(o.bio)+'</p>':"")+
+  (arr(o.links).length?'<div class="links">'+o.links.map(l=>'<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+'</a>').join("")+'</div>':"")+'</div>'+
+  '<div class="grid">'+DATA.folders.map((f,i)=>'<button class="folder" data-folder="'+i+'"><span class="ic">'+esc(f.icon||"📁")+'</span><b>'+esc(f.name)+'/</b>'+
+  (f.desc?'<span class="mut">'+esc(f.desc)+'</span><br>':"")+'<span class="mut">'+arr(f.projects).length+' projects</span></button>').join("")+
+  (o.about||o.skills?'<button class="folder" data-view="about"><span class="ic">👤</span><b>about_me/</b><span class="mut">About me and skills</span></button>':"")+
+  (arr(o.cvs).length?'<button class="folder" data-view="cv"><span class="ic">📄</span><b>resume/</b><span class="mut">'+o.cvs.length+' downloadable CVs</span></button>':"")+'</div>';
+}
+function folder(){
+  const f=DATA.folders[st.f], ps=arr(f.projects).map((p,pi)=>({f,fi:st.f,p,pi}));
+  return pageTop('<a data-home>~/portfolio</a>/'+esc(f.name))+'<button class="ib back" data-home>← back</button><h2>'+esc(f.icon||"")+" "+esc(f.name)+'</h2>'+
+  (ps.length?'<div class="grid" style="margin-top:14px">'+ps.map(card).join("")+'</div>':'<div class="empty">This folder is empty for now.</div>');
+}
+function search(){
+  const q=st.q.trim().toLowerCase(), t=q.replace(/^#/,"");
+  const r=all().filter(x=>{const p=x.p;return arr(p.tags).some(g=>g.toLowerCase()===t||(!q.startsWith("#")&&g.toLowerCase().includes(t)))||(!q.startsWith("#")&&((p.title||"").toLowerCase().includes(q)||(p.description||"").toLowerCase().includes(q)))});
+  return pageTop('<a data-home>~/portfolio</a>/search')+'<button class="ib back" data-clear>← back</button><h2>Results for “'+esc(st.q)+'”</h2><div class="mut">'+r.length+' projects found across all folders</div>'+
+  (r.length?'<div class="grid" style="margin-top:14px">'+r.map(card).join("")+'</div>':'<div class="empty">No results.</div>');
+}
+function project(){
+  const f=DATA.folders[st.f], p=f.projects[st.p], im=arr(p.images), info=arr(p.info);
+  let car="";
+  if(im.length){car='<div class="car">'+(isVid(im[st.img])?'<video src="'+esc(im[st.img])+'" autoplay muted loop playsinline onclick="this.paused?this.play():this.pause()" onerror="this.style.display=\'none\'"></video>':'<img src="'+esc(im[st.img])+'" alt="" onerror="this.style.display=\'none\'">')+(im.length>1?'<button class="nav p" data-nav="-1" aria-label="Previous">‹</button><button class="nav n" data-nav="1" aria-label="Next">›</button>':"")+'</div>'+
+    (im.length>1?'<div class="dots">'+im.map((_,i)=>'<i data-dot="'+i+'" class="'+(i===st.img?"on":"")+'"></i>').join("")+'</div>':"")}
+  return pageTop('<a data-home>~/portfolio</a>/<a data-folder="'+st.f+'">'+esc(f.name)+'</a>'+(p.title?'/'+esc(p.title):""))+
+  '<button class="ib back" data-folder="'+st.f+'">← '+esc(f.name)+'</button>'+(p.title?'<h1>'+esc(p.title)+'</h1>':"")+tagsHtml(p.tags)+car+
+  (p.description?'<p>'+esc(p.description)+'</p>':"")+
+  (p.repo||p.demo?'<div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px">'+(p.repo?'<a class="ib dl" href="'+esc(p.repo)+'" target="_blank" rel="noopener">⌥ Repository</a>':"")+(p.demo?'<a class="ib dl" href="'+esc(p.demo)+'" target="_blank" rel="noopener">▶ Demo</a>':"")+'</div>':"")+
+  (info.length?'<div class="tw"><table>'+info.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join("")+'</table></div>':"");
+}
+function about(){
+  const o=DATA.owner||{},ab=arr(o.about),sk=arr(o.skills);
+  return pageTop('<a data-home>~/portfolio</a>/about_me')+'<button class="ib back" data-home>← back</button>'+
+  (ab.length?'<h2>👤 About me</h2>'+ab.map(t=>'<p>'+esc(t)+'</p>').join(""):"")+
+  (sk.length?'<h2 style="margin-top:24px">🧠 Skills</h2><div class="mut">Click a skill to see the projects where I used it.</div>'+sk.map(g=>'<div class="sk">'+(g.name?'<div class="mut">'+esc(g.name)+'</div>':"")+tagsHtml(g.items)+'</div>').join(""):"");
+}
+function cv(){
+  const l=arr((DATA.owner||{}).cvs);
+  return pageTop('<a data-home>~/portfolio</a>/resume')+'<button class="ib back" data-home>← back</button><h2>📄 Resume</h2><div class="mut" style="margin-bottom:14px">Pick the version that fits best and download it.</div>'+
+  (l.length?l.map(c=>'<div class="cv"><div><b>'+esc(c.label||"CV")+'</b><span class="mut">'+[c.lang,c.updated?"updated: "+c.updated:""].filter(Boolean).map(esc).join(" · ")+'</span></div>'+(c.file?'<a class="ib dl" href="'+esc(c.file)+'" download>⬇ Download</a>':"")+'</div>').join(""):'<div class="empty">No CV available.</div>');
+}
+function render(){
+  const q=document.activeElement&&document.activeElement.id==="q";
+  app.innerHTML=st.view==="folder"?folder():st.view==="project"?project():st.view==="search"?search():st.view==="about"?about():st.view==="cv"?cv():home();
+  app.querySelectorAll("video").forEach(v=>{v.muted=true;v.defaultMuted=true;if(v.autoplay)v.play().catch(()=>{})});
+  if(q){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+}
+app.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tag],[data-folder],[data-view],[data-home],[data-clear],.card,[data-nav],[data-dot],#th");if(!t)return;
+  const d=t.dataset;
+  if(t.id==="th"){const r=document.documentElement;const dark=getComputedStyle(r).colorScheme.indexOf("dark")>-1;r.dataset.theme=dark?"light":"dark";return}
+  if(d.tag){e.stopPropagation();st.q="#"+d.tag;go({view:"search"})}
+  else if(d.view)go({view:d.view,q:""});
+  else if(d.folder!==undefined)go({view:"folder",f:+d.folder,q:""});
+  else if(d.home!==undefined||d.clear!==undefined)go({view:"home",q:""});
+  else if(d.nav){const n=DATA.folders[st.f].projects[st.p].images.length;st.img=(st.img+ +d.nav+n)%n;render()}
+  else if(d.dot){st.img=+d.dot;render()}
+  else if(t.classList.contains("card"))go({view:"project",f:+d.f,p:+d.p});
+});
+app.addEventListener("input",e=>{if(e.target.id!=="q")return;st.q=e.target.value;st.view=st.q.trim()?"search":"home";render()});
+document.addEventListener("keydown",e=>{if(st.view!=="project")return;const n=arr(DATA.folders[st.f].projects[st.p].images).length;if(n>1&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){st.img=(st.img+(e.key==="ArrowRight"?1:-1)+n)%n;render()}});
+function boot(j){
+  if(j&&Array.isArray(j.folders)){DATA=j;st={view:"home",f:0,p:0,q:"",img:0};render()}
+  else fail("The file has the wrong structure: the \"folders\" list is missing.");
+}
+function fail(msg){
+  app.innerHTML='<div class="hero"><h1>data.json not loaded</h1><p class="mut">'+msg+'</p>'+
+  '<p>To preview anyway, pick the file manually:</p><input type="file" id="pick" accept=".json,application/json" style="max-width:100%"></div>';
+  $("#pick").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{boot(JSON.parse(r.result))}catch(x){fail("The selected file is not valid JSON ("+esc(x.message)+").")}};r.readAsText(f)};
+}
+fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(new Error("HTTP "+r.status))).then(boot).catch(e=>{
+  fail(location.protocol==="file:"?"You are opening the page straight from disk: the browser blocks reading data.json. Publish the site (GitHub Pages, Netlify…) or start a local server.":"Cannot find data.json next to this page ("+esc(e.message)+").");
+});
+</script>
+</body>
+</html>

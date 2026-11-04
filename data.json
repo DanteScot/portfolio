@@ -1,0 +1,93 @@
+{
+  "owner": {
+    "name": "Kevin Corasaniti",
+    "role": "Software Developer",
+    "bio": "I'm a junior game developer who has loved games for as long as I can remember. For me, games are the one medium where you don't just watch a world, you live in it, and that's what I want to build. I've been coding for ten years, from terminal adventures in C++ to games in Unity.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/DanteScot" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/kevin-corasaniti/" },
+      { "label": "Email", "url": "mailto:kevincorasaniti+portfolio@gmail.it" }
+    ],
+    "about": [
+      "I've been playing videogames for as long as I can remember, and I've wanted to make them for almost as long. What draws me to games is that no other medium lets a creator express so much while letting the audience step inside it. A player isn't watching a story or a world, they're part of it, and their choices shape it.",
+      "I started learning to program ten years ago, and I've been trying to make games since the very first lesson. As soon as I understood how to build logic in code, I wrote my first text-based games played in the terminal. From there I moved to Unity and rebuilt classics like Space Invaders, Pong and Snake, which taught me how the fundamentals of game feel, game loops and player feedback fit together.",
+      "I enjoy learning and taking on new challenges. I work well both as part of a team and on my own. I've always enjoyed thinking about how certain game mechanics can be implemented (actually, I do this with just about anything :) ).",
+      "In addition to video games, I always enjoy trying new things, such as learning to play the guitar and piano or playing various sports. In general, I like to keep myself mentally and physically active, while still making sure to set aside time for rest."
+    ],
+    "skills": [
+      { "name": "Languages", "items": ["C", "C++", "C#", "Python", "Java", "JavaScript", "GDScript", "TypeScript", "SQL", "HTML", "PHP"] },
+      { "name": "Engines and Frameworks", "items": ["Unity", "Godot", "Qt", "Rhapsody", "Angular", "Spring Boot", "REST", "JavaFX"] },
+      { "name": "Tools", "items": ["Git", "DDS", "AI"] }
+    ],
+    "cvs": [
+      { "label": "TODOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO", "file": "cv/cv-italiano.pdf", "lang": "Italiano", "updated": "Ottobre 2026" },
+      { "label": "CV - Italiano", "file": "cv/cv-italiano.pdf", "lang": "Italiano", "updated": "Ottobre 2026" },
+      { "label": "CV - English", "file": "cv/cv-english.pdf", "lang": "English", "updated": "October 2026" },
+      { "label": "CV - Sviluppatore giochi", "file": "cv/cv-giochi.pdf", "lang": "Italiano · focus game dev", "updated": "Ottobre 2026" }
+    ]
+  },
+  "folders": [
+    {
+      "name": "Developed Games",
+      "icon": "🎮",
+      "desc": "Prototypes, game jams, and complete projects",
+      "projects": [
+        {
+          "title": "Beat the Dungeon",
+          "description": "A Rhythm Action Game isnpired by \"Hi-Fi Rush\" with the gameplay inspired by \"Binding of Isaac\" and \"Hades\".\nIt uses a custom system made by meto sync the audio with the game and featurs pseudo-randomly generated levels, upgrades and power-up system and a custom saving system.\nIn this project, I experimented with various programming techniques related to managing, accessing, and interacting with the various components, while also utilizing different design patterns.\nI also experimented with various techniques for the game itself, such as parallax scrolling and procedural generation with constraints for enemies and levels.",
+          "repo": "https://github.com/DanteScot/Beat-The-Dungeon",
+          "tags": ["Unity", "c#", "2d", "SoloProject"],
+          "images": ["video/btd.mp4", "img/BeatTheDungeon1.png", "img/BeatTheDungeon2.png", "img/BeatTheDungeon3.png", "img/BeatTheDungeon4.png", "img/BeatTheDungeon5.png", "img/BeatTheDungeon6.png", "img/BeatTheDungeon7.png"],
+          "info": [
+            ["Reason for Development", "Developed as a technical demo for the university thesis"],
+            ["Duration", "1 month"],
+            ["Languages and Tools", "Unity, C#, Unity Packages, Git, Gimp, Audacity"],
+            ["Status", "Completed for thesis but want to continue development"]
+          ]
+        },
+        {
+          "title": "Æsir",
+          "description": "* UNFORTUNATLY I WAS ABLE TO RECOVER ONLY THESE VIDEO *\n\nIn this project, I developed the combat system and the movement system along “splines.”\nThe game (which, unfortunately, was never completed due to circumstances beyond the team’s control) allowed players to perform melee attacks, throw columns, and do parkour on them even while they were moving.\nTo implement this, I had to create a custom movement system using Unity’s physics engine solely to handle collisions.\nTo make the experience more engaging and playable, I introduced features such as “Bullet Time,” “Coyote Time,” “Input Buffer,” and “Impact Frames,” to name a few.",
+          "tags": ["Unity", "c#", "2d", "GroupProject"],
+          "images": ["video/aesir1.mp4", "video/aesir2.mp4"],
+          "info": [
+            ["Reason for Development", "Created as a project for a university course on video game development"],
+            ["Duration", "3 month"],
+            ["Languages and Tools", "Unity, C#, Unity Packages, Git, Gimp, Audacity"],
+            ["Status", "Alpha"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "App sviluppate",
+      "icon": "📱",
+      "desc": "Applicazioni mobile e web",
+      "projects": [
+        {
+          "title": "Task Planner",
+          "description": "App per la gestione delle attività con sincronizzazione offline.",
+          "repo": "https://github.com/tuo-utente/task-planner",
+          "demo": "https://example.com/demo",
+          "tags": ["react", "javascript", "web", "mobile"],
+          "images": ["img/task-planner-1.png", "img/task-planner-2.png"],
+          "info": [
+            ["Motivo dello sviluppo", "Esigenza personale"],
+            ["Stack", "React, Node.js"],
+            ["Stato", "In produzione"]
+          ]
+        },
+        {
+          "title": "Solo titolo",
+          "tags": ["esempio"]
+        }
+      ]
+    },
+    {
+      "name": "Strumenti e tool",
+      "icon": "🛠️",
+      "desc": "Script, automazioni e utility",
+      "projects": []
+    }
+  ]
+}
