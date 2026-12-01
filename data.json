@@ -140,33 +140,52 @@
       ]
     },
     {
-      "name": "App sviluppate",
+      "name": "Developed App",
       "icon": "📱",
-      "desc": "Applicazioni mobile e web",
+      "desc": "Mobile, Desktop and Web applications",
       "projects": [
         {
-          "title": "Task Planner",
-          "description": "App per la gestione delle attività con sincronizzazione offline.",
-          "repo": "https://github.com/tuo-utente/task-planner",
-          "demo": "https://example.com/demo",
-          "tags": ["react", "javascript", "web", "mobile"],
-          "images": ["img/task-planner-1.png", "img/task-planner-2.png"],
+          "title": "Online Store",
+          "description": "This project aims to create an online store for game keys.\nThe site allowed users to manage their games by creating custom lists that could be shared with friends on the site. You could follow someone, and if they followed you back, you became friends. There was a review system visible on the game page and on the reviewer’s profile.\nThe project was divided into two parts: the frontend, developed in Angular, which handled the user interface, and the backend, developed with Spring Boot, which contained all the business logic.\n\nIn this project, I worked as a full-stack developer, specifically, I worked on:\nManaging the user and game databases\nCommunication between the backend and frontend via APIs we created\nThe friendship system\nCreation of custom lists\nControllers and various pages\n\nThrough this project, I improved my database skills, learned how to best separate logic from the user interface, how to create and use APIs I developed myself, and how various HTTP methods are handled.\n\n* Unfortunately, the system relied on online databases that are no longer operational, so I am unable to upload images. *",
+          "tags": ["PostgreSQL", "Spring Boot", "Java", "Angular", "HTML", "TypeScript", "css", "GroupProject"],
           "info": [
-            ["Motivo dello sviluppo", "Esigenza personale"],
-            ["Stack", "React, Node.js"],
-            ["Stato", "In produzione"]
+            ["Year", "2023"],
+            ["Reason for Development", "University Project"],
+            ["Duration", "1 month"],
+            ["Languages and Tools", "PostgreSQL, Spring Boot, Java, Angular, HTML, TypeScript, css, Postman"],
+            ["Status", "Completed"]
           ]
         },
         {
-          "title": "Solo titolo",
-          "tags": ["esempio"]
+          "title": "Steam Time",
+          "description": "This app is inspired by TV series tracking apps, with the goal of recreating them but for Steam games.\nIt uses Steam’s official APIs to access public user and game information. It tracks playtime, game information, achievements, and favorite games (which can be edited within the app) along with their official news.\n\nIn this project, I worked as a full-stack developer, specifically, I was responsible for:\nCommunicating with the APIs and converting data for internal systems\nManaging the user database\nImplementing controllers for navigation between tabs\nDeveloping various pages.\n\nThrough this project, I learned how to use databases in a real-world context, how APIs work, and how to handle API requests.\n\n* Unfortunately, the system relied on online databases that are no longer operational and API keys that have expired, so I am unable to upload images. *",
+          "tags": ["MySQL", "JavaFX", "Java", "css", "GroupProject"],
+          "info": [
+            ["Year", "2022"],
+            ["Reason for Development", "University Project"],
+            ["Duration", "1 month"],
+            ["Languages and Tools", "MySQL, JavaFX, Java, css, Postman"],
+            ["Status", "Completed"]
+          ]
+        },
+        {
+          "title": "Digital Menu",
+          "description": "This app was designed to create a navigable menu written in assembly language.\nIt was possible to select a section at runtime, and the relevant information was displayed on the terminal. This project consisted of a core component developed collaboratively with the other group members and another component containing specific calculations for various tasks. I developed the iterative and recursive search for the elements in the menu.\n\nThrough this project, I learned to write efficient code by understanding how various instructions affect the system at a low level and how the basic structure of a processor actually works.",
+          "tags": ["Assembly", "GroupProject"],
+          "info": [
+            ["Year", "2021"],
+            ["Reason for Development", "University Project"],
+            ["Duration", "1 month"],
+            ["Languages and Tools", "Assembly"],
+            ["Status", "Completed"]
+          ]
         }
       ]
     },
     {
-      "name": "Strumenti e tool",
+      "name": "Tools and Utilities",
       "icon": "🛠️",
-      "desc": "Script, automazioni e utility",
+      "desc": "Scripts, automations and utilities",
       "projects": []
     }
   ]
